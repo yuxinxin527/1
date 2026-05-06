@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>校园搭子 - 找到你的校园伙伴</title>
+    <link rel="stylesheet" href="styles-mobile.css">
+</head>
+<body>
+    <!-- 主容器 -->
+    <div class="phone-frame">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🎓 校园搭子</h1>
+                <div class="qq-info">
+                    <div class="qq-avatar">Q</div>
+                    <div class="qq-user-info">
+                        <span class="qq-nickname">QQ用户</span>
+                        <span class="qq-id">QQ: 123456789</span>
+                    </div>
+                </div>
+            </div>
+            <div class="qq-features-bar">
+                <button class="qq-feature-btn" onclick="showQQGroups()">
+                    <span class="qq-icon">👥</span>
+                    <span>QQ群</span>
+                </button>
+                <button class="qq-feature-btn" onclick="showQQFriends()">
+                    <span class="qq-icon">👤</span>
+                    <span>QQ好友</span>
+                </button>
+                <button class="qq-feature-btn" onclick="showQQMoments()">
+                    <span class="qq-icon">📱</span>
+                    <span>QQ空间</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 页面内容区 -->
+        <main class="main-content" id="mainContent">
+            <!-- 首页 -->
+            <div class="page active" id="homePage">
+                <!-- 学校认证状态卡片 -->
+                <div class="school-verify-card" onclick="showSchoolVerify()">
+                    <div class="verify-icon verified">✓</div>
+                    <div class="verify-info">
+                        <div class="verify-title">清华大学 已认证</div>
+                        <div class="verify-desc">仅匹配本校学生</div>
+                    </div>
+                    <div class="verify-badge">校园认证</div>
+                </div>
+
+                <!-- AI智能推荐卡片 -->
+                <div class="ai-card" onclick="showAIInsights()">
+                    <div class="ai-header">
+                        <span class="ai-icon">🤖</span>
+                        <span class="ai-title">AI智能引擎</span>
+                        <span class="ai-status-badge">实时运行中</span>
+                    </div>
+                    <p class="ai-subtitle">24小时智能分析 · 安全保障 · 精准匹配</p>
+                    <div class="ai-stats">
+                        <div class="ai-stat-item">
+                            <span class="ai-stat-value">92%</span>
+                            <span class="ai-stat-label">匹配准确率</span>
+                        </div>
+                        <div class="ai-stat-item">
+                            <span class="ai-stat-value">3</span>
+                            <span class="ai-stat-label">今日推荐</span>
+                        </div>
+                        <div class="ai-stat-item">
+                            <span class="ai-stat-value">98</span>
+                            <span class="ai-stat-label">你的信用分</span>
+                        </div>
+                    </div>
+                    <div class="ai-protection-badge">
+                        <span class="shield-icon">🛡️</span>
+                        <span>AI安全保护已启用</span>
+                    </div>
+                </div>
+
+                <!-- 快速匹配按钮 -->
+                <div class="quick-actions">
+                    <button class="action-btn primary" onclick="window.location.href='publish.html'">
+                        <span class="btn-icon">✨</span>
+                        <span>快速找搭子</span>
+                    </button>
+                </div>
+
+                <!-- 分类标签 -->
+                <div class="categories">
+                    <div class="category-item active">
+                        <span class="category-icon">📚</span>
+                        <span>学习</span>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon">🏃</span>
+                        <span>运动</span>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon">🍜</span>
+                        <span>吃饭</span>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon">📷</span>
+                        <span>拍照</span>
+                    </div>
+                    <div class="category-item">
+                        <span class="category-icon">🎮</span>
+                        <span>娱乐</span>
+                    </div>
+                </div>
+
+                <!-- AI智能助手浮窗 -->
+                <div class="ai-assistant-float" onclick="toggleAIChat()">
+                    <div class="ai-float-icon">🤖</div>
+                    <div class="ai-float-pulse"></div>
+                </div>
+
+                <!-- 推荐搭子列表 -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">为你推荐</h2>
+                        <button class="ai-refresh-btn" onclick="refreshRecommendations()">
+                            <span class="refresh-icon">🔄</span>
+                            <span>AI重新推荐</span>
+                        </button>
+                    </div>
+                    <div class="buddy-list">
+                        <div class="buddy-card" onclick="showBuddyDetail(1)">
+                            <div class="buddy-avatar">👨‍🎓</div>
+                            <div class="buddy-info">
+                                <div class="buddy-name">
+                                    李同学
+                                    <span class="ai-verified">✓ AI认证</span>
+                                    <span class="school-badge">清华大学</span>
+                                </div>
+                                <div class="buddy-tags">
+                                    <span class="tag">计算机</span>
+                                    <span class="tag">大三</span>
+                                </div>
+                                <div class="buddy-desc">找人一起去图书馆学习</div>
+                                <div class="ai-match-reason">
+                                    <span class="ai-icon-small">🤖</span>
+                                    <span>同校同学 · 时间高度重叠</span>
+                                </div>
+                                <div class="buddy-meta">
+                                    <span class="meta-item">📍 图书馆</span>
+                                    <span class="meta-item">⏰ 今天下午</span>
+                                </div>
+                            </div>
+                            <div class="match-score">
+                                <div class="score-circle">92</div>
+                                <div class="score-label">AI匹配</div>
+                            </div>
+                        </div>
+
+                        <div class="buddy-card" onclick="showBuddyDetail(2)">
+                            <div class="buddy-avatar">👩‍🎓</div>
+                            <div class="buddy-info">
+                                <div class="buddy-name">
+                                    王同学
+                                    <span class="ai-verified">✓ AI认证</span>
+                                    <span class="school-badge">清华大学</span>
+                                </div>
+                                <div class="buddy-tags">
+                                    <span class="tag">经济学</span>
+                                    <span class="tag">大二</span>
+                                </div>
+                                <div class="buddy-desc">约饭搭子，食堂二楼</div>
+                                <div class="ai-match-reason">
+                                    <span class="ai-icon-small">🤖</span>
+                                    <span>同校同学 · 用餐时间一致</span>
+                                </div>
+                                <div class="buddy-meta">
+                                    <span class="meta-item">📍 食堂二楼</span>
+                                    <span class="meta-item">⏰ 明天中午</span>
+                                </div>
+                            </div>
+                            <div class="match-score">
+                                <div class="score-circle">88</div>
+                                <div class="score-label">AI匹配</div>
+                            </div>
+                        </div>
+
+                        <div class="buddy-card" onclick="showBuddyDetail(3)">
+                            <div class="buddy-avatar">👨‍🎓</div>
+                            <div class="buddy-info">
+                                <div class="buddy-name">
+                                    张同学
+                                    <span class="ai-verified">✓ AI认证</span>
+                                    <span class="school-badge">清华大学</span>
+                                </div>
+                                <div class="buddy-tags">
+                                    <span class="tag">体育</span>
+                                    <span class="tag">大四</span>
+                                </div>
+                                <div class="buddy-desc">打篮球，差一个人</div>
+                                <div class="ai-match-reason">
+                                    <span class="ai-icon-small">🤖</span>
+                                    <span>同校同学 · 都喜欢篮球</span>
+                                </div>
+                                <div class="buddy-meta">
+                                    <span class="meta-item">📍 篮球场</span>
+                                    <span class="meta-item">⏰ 今晚7点</span>
+                                </div>
+                            </div>
+                            <div class="match-score">
+                                <div class="score-circle">85</div>
+                                <div class="score-label">AI匹配</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 活动广场页面 -->
+            <div class="page" id="activitiesPage">
+                <div class="activities-header">
+                    <h2 class="page-title">活动广场</h2>
+                    <div class="activities-filter">
+                        <button class="filter-btn active">全部</button>
+                        <button class="filter-btn">学习中</button>
+                        <button class="filter-btn">运动中</button>
+                        <button class="filter-btn">娱乐中</button>
+                    </div>
+                </div>
+                
+                <div class="activities-list">
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-avatar">👩‍🎓</div>
+                            <div class="activity-user">
+                                <span class="user-name">陈同学</span>
+                                <span class="user-school">清华大学</span>
+                            </div>
+                            <span class="activity-tag study">学习中</span>
+                        </div>
+                        <p class="activity-content">图书馆组队学习，备战期末考，寻找学习搭子</p>
+                        <div class="activity-info">
+                            <span class="info-item">📍 图书馆三楼</span>
+                            <span class="info-item">⏰ 今天 14:00-18:00</span>
+                        </div>
+                        <div class="activity-actions">
+                            <button class="action-like">🤍 12</button>
+                            <button class="action-join" onclick="joinActivity(1)">立即参与</button>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-avatar">👨‍🎓</div>
+                            <div class="activity-user">
+                                <span class="user-name">刘同学</span>
+                                <span class="user-school">北京大学</span>
+                            </div>
+                            <span class="activity-tag sport">运动中</span>
+                        </div>
+                        <p class="activity-content">周末篮球局，缺一人，有兴趣的来</p>
+                        <div class="activity-info">
+                            <span class="info-item">📍 篮球场</span>
+                            <span class="info-item">⏰ 周六 15:00-17:00</span>
+                        </div>
+                        <div class="activity-actions">
+                            <button class="action-like">❤️ 28</button>
+                            <button class="action-join" onclick="joinActivity(2)">立即参与</button>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-avatar">👩‍🎓</div>
+                            <div class="activity-user">
+                                <span class="user-name">周同学</span>
+                                <span class="user-school">清华大学</span>
+                            </div>
+                            <span class="activity-tag entertainment">娱乐中</span>
+                        </div>
+                        <p class="activity-content">剧本杀组队，还差2人，有没有一起的</p>
+                        <div class="activity-info">
+                            <span class="info-item">📍 万象城剧本杀</span>
+                            <span class="info-item">⏰ 周六 19:00-22:00</span>
+                        </div>
+                        <div class="activity-actions">
+                            <button class="action-like">💜 35</button>
+                            <button class="action-join" onclick="joinActivity(3)">立即参与</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 消息列表页面 -->
+            <div class="page" id="messagesPage">
+                <div class="messages-header">
+                    <h2 class="page-title">消息列表</h2>
+                    <div class="message-tabs">
+                        <button class="tab-btn active">通知</button>
+                        <button class="tab-btn">私聊</button>
+                        <button class="tab-btn">系统</button>
+                    </div>
+                </div>
+                
+                <div class="messages-list">
+                    <div class="message-item unread" onclick="openChat('李同学', 1)">
+                        <div class="message-avatar">👨‍🎓</div>
+                        <div class="message-content">
+                            <div class="message-top">
+                                <span class="message-name">李同学</span>
+                                <span class="message-time">10分钟前</span>
+                            </div>
+                            <p class="message-preview">好的，那我们下午三点图书馆门口见！</p>
+                        </div>
+                        <span class="unread-badge">2</span>
+                    </div>
+                    
+                    <div class="message-item unread" onclick="openChat('王同学', 2)">
+                        <div class="message-avatar">👩‍🎓</div>
+                        <div class="message-content">
+                            <div class="message-top">
+                                <span class="message-name">王同学</span>
+                                <span class="message-time">30分钟前</span>
+                            </div>
+                            <p class="message-preview">明天的饭局你还参加吗？</p>
+                        </div>
+                        <span class="unread-badge">1</span>
+                    </div>
+                    
+                    <div class="message-item" onclick="openChat('张同学', 3)">
+                        <div class="message-avatar">👨‍🎓</div>
+                        <div class="message-content">
+                            <div class="message-top">
+                                <span class="message-name">张同学</span>
+                                <span class="message-time">2小时前</span>
+                            </div>
+                            <p class="message-preview">篮球打完了，下次再约！</p>
+                        </div>
+                    </div>
+                    
+                    <div class="message-item system" onclick="showSystemMessage()">
+                        <div class="message-avatar system-avatar">📢</div>
+                        <div class="message-content">
+                            <div class="message-top">
+                                <span class="message-name">系统通知</span>
+                                <span class="message-time">昨天</span>
+                            </div>
+                            <p class="message-preview">恭喜！你已完成校园认证</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QQ空间页面 -->
+            <div class="page" id="qqSpacesPage">
+                <div class="qq-spaces-header">
+                    <button class="back-btn" onclick="showHomePage()">
+                        <span class="back-icon">←</span>
+                    </button>
+                    <h2 class="page-title">搭子动态</h2>
+                    <div class="qq-spaces-subtitle">看看好友都在做什么</div>
+                </div>
+                
+                <div class="qq-spaces-tabs">
+                    <button class="qq-space-tab active">推荐</button>
+                    <button class="qq-space-tab">关注</button>
+                    <button class="qq-space-tab">热门</button>
+                </div>
+                
+                <div class="qq-spaces-feed">
+                    <!-- 动态卡片1 -->
+                    <div class="space-card">
+                        <div class="space-card-header">
+                            <div class="space-avatar">👨‍🎓</div>
+                            <div class="space-user-info">
+                                <span class="space-user-name">李同学</span>
+                                <span class="space-user-meta">清华大学 · 10分钟前</span>
+                            </div>
+                            <button class="space-follow-btn following">已关注</button>
+                        </div>
+                        <div class="space-card-content">
+                            <p class="space-text">找到了一个超棒的学习搭子！期末复习再也不孤单了 📚</p>
+                            <div class="space-buddy-info">
+                                <span class="buddy-label">搭子匹配</span>
+                                <span class="buddy-match-info">王同学 · 92%匹配 · 经济学</span>
+                            </div>
+                        </div>
+                        <div class="space-card-actions">
+                            <button class="space-action-btn like-btn" onclick="toggleLike(this)">
+                                <span class="action-icon">🤍</span>
+                                <span class="action-count">12</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">💬</span>
+                                <span class="action-count">3</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">🔗</span>
+                                <span>找TA</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 动态卡片2 -->
+                    <div class="space-card">
+                        <div class="space-card-header">
+                            <div class="space-avatar">👩‍🎓</div>
+                            <div class="space-user-info">
+                                <span class="space-user-name">小红</span>
+                                <span class="space-user-meta">清华大学 · 30分钟前</span>
+                            </div>
+                            <button class="space-follow-btn">关注</button>
+                        </div>
+                        <div class="space-card-content">
+                            <p class="space-text">周末有人想一起去打篮球吗？缺两个人 🏀</p>
+                            <div class="space-activity">
+                                <span class="activity-icon">🏀</span>
+                                <div class="activity-detail">
+                                    <span class="activity-name">篮球局</span>
+                                    <span class="activity-time">周六 15:00 · 篮球场</span>
+                                </div>
+                                <button class="join-btn">参加</button>
+                            </div>
+                        </div>
+                        <div class="space-card-actions">
+                            <button class="space-action-btn like-btn liked" onclick="toggleLike(this)">
+                                <span class="action-icon">❤️</span>
+                                <span class="action-count">28</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">💬</span>
+                                <span class="action-count">8</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">🔗</span>
+                                <span>参加</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 动态卡片3 -->
+                    <div class="space-card">
+                        <div class="space-card-header">
+                            <div class="space-avatar">👨‍🎓</div>
+                            <div class="space-user-info">
+                                <span class="space-user-name">小张</span>
+                                <span class="space-user-meta">北京大学 · 1小时前</span>
+                            </div>
+                            <button class="space-follow-btn">关注</button>
+                        </div>
+                        <div class="space-card-content">
+                            <p class="space-text">今天的剧本杀太精彩了！认识了一个超有趣的新朋友 🎭</p>
+                            <div class="space-images">
+                                <div class="space-image-placeholder">📷</div>
+                            </div>
+                        </div>
+                        <div class="space-card-actions">
+                            <button class="space-action-btn like-btn" onclick="toggleLike(this)">
+                                <span class="action-icon">🤍</span>
+                                <span class="action-count">35</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">💬</span>
+                                <span class="action-count">12</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">🔗</span>
+                                <span>收藏</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 动态卡片4 - 系统通知 -->
+                    <div class="space-card system-card">
+                        <div class="space-card-header">
+                            <div class="space-avatar system-avatar">🎉</div>
+                            <div class="space-user-info">
+                                <span class="space-user-name">系统通知</span>
+                                <span class="space-user-meta">官方</span>
+                            </div>
+                        </div>
+                        <div class="space-card-content">
+                            <p class="space-text">恭喜！校园搭子用户突破10万人！感谢大家的支持 🎊</p>
+                            <div class="space-card-banner">
+                                <span class="banner-icon">🏆</span>
+                                <span class="banner-text">10万+ 用户的选择</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 动态卡片5 -->
+                    <div class="space-card">
+                        <div class="space-card-header">
+                            <div class="space-avatar">👩‍🎓</div>
+                            <div class="space-user-info">
+                                <span class="space-user-name">小美</span>
+                                <span class="space-user-meta">清华大学 · 2小时前</span>
+                            </div>
+                            <button class="space-follow-btn following">已关注</button>
+                        </div>
+                        <div class="space-card-content">
+                            <p class="space-text">有没有喜欢摄影的小伙伴？周末一起去拍银杏呀 📷🍂</p>
+                            <div class="space-buddy-info">
+                                <span class="buddy-label">正在找搭子</span>
+                                <span class="buddy-match-info">约拍 · 本周六下午</span>
+                            </div>
+                        </div>
+                        <div class="space-card-actions">
+                            <button class="space-action-btn like-btn" onclick="toggleLike(this)">
+                                <span class="action-icon">🤍</span>
+                                <span class="action-count">18</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">💬</span>
+                                <span class="action-count">5</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">🔗</span>
+                                <span>应征</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 动态卡片6 -->
+                    <div class="space-card">
+                        <div class="space-card-header">
+                            <div class="space-avatar">👨‍🎓</div>
+                            <div class="space-user-info">
+                                <span class="space-user-name">小刚</span>
+                                <span class="space-user-meta">清华大学 · 3小时前</span>
+                            </div>
+                            <button class="space-follow-btn">关注</button>
+                        </div>
+                        <div class="space-card-content">
+                            <p class="space-text">图书馆五楼靠窗位置绝佳，有没有人一起？📚</p>
+                            <div class="space-activity">
+                                <span class="activity-icon">📍</span>
+                                <div class="activity-detail">
+                                    <span class="activity-name">图书馆学习</span>
+                                    <span class="activity-time">今天 14:00-18:00 · 图书馆五楼</span>
+                                </div>
+                                <button class="join-btn">加入</button>
+                            </div>
+                        </div>
+                        <div class="space-card-actions">
+                            <button class="space-action-btn like-btn" onclick="toggleLike(this)">
+                                <span class="action-icon">🤍</span>
+                                <span class="action-count">9</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">💬</span>
+                                <span class="action-count">2</span>
+                            </button>
+                            <button class="space-action-btn">
+                                <span class="action-icon">🔗</span>
+                                <span>加入</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QQ好友页面 -->
+            <div class="page" id="qqFriendsPage">
+                <div class="qq-friends-header">
+                    <button class="back-btn" onclick="showHomePage()">
+                        <span class="back-icon">←</span>
+                    </button>
+                    <h2 class="page-title">QQ好友</h2>
+                    <div class="qq-friends-subtitle">发现你的校园伙伴</div>
+                </div>
+                
+                <div class="qq-friends-stats">
+                    <div class="friends-stat-item">
+                        <span class="friends-stat-value">23</span>
+                        <span class="friends-stat-label">好友在使用</span>
+                    </div>
+                    <div class="friends-stat-item">
+                        <span class="friends-stat-value">8</span>
+                        <span class="friends-stat-label">兴趣相投</span>
+                    </div>
+                    <div class="friends-stat-item">
+                        <span class="friends-stat-value">3</span>
+                        <span class="friends-stat-label">在线</span>
+                    </div>
+                </div>
+                
+                <div class="qq-friends-filter">
+                    <button class="qq-friends-tab active">全部</button>
+                    <button class="qq-friends-tab">兴趣相投</button>
+                    <button class="qq-friends-tab">在线</button>
+                </div>
+                
+                <div class="qq-friends-list">
+                    <div class="qq-friend-card">
+                        <div class="friend-avatar online">👨‍🎓</div>
+                        <div class="friend-info">
+                            <div class="friend-name">小明</div>
+                            <div class="friend-school">清华大学</div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">篮球</span>
+                                <span class="friend-tag">游戏</span>
+                            </div>
+                        </div>
+                        <div class="friend-match">
+                            <span class="match-percent">92%</span>
+                            <span class="match-text">匹配度</span>
+                        </div>
+                    </div>
+                    
+                    <div class="qq-friend-card">
+                        <div class="friend-avatar online">👩‍🎓</div>
+                        <div class="friend-info">
+                            <div class="friend-name">小红</div>
+                            <div class="friend-school">清华大学</div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">学习</span>
+                                <span class="friend-tag">摄影</span>
+                            </div>
+                        </div>
+                        <div class="friend-match">
+                            <span class="match-percent">88%</span>
+                            <span class="match-text">匹配度</span>
+                        </div>
+                    </div>
+                    
+                    <div class="qq-friend-card">
+                        <div class="friend-avatar online">👨‍🎓</div>
+                        <div class="friend-info">
+                            <div class="friend-name">小刚</div>
+                            <div class="friend-school">北京大学</div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">运动</span>
+                                <span class="friend-tag">音乐</span>
+                            </div>
+                        </div>
+                        <div class="friend-match">
+                            <span class="match-percent">85%</span>
+                            <span class="match-text">匹配度</span>
+                        </div>
+                    </div>
+                    
+                    <div class="qq-friend-card">
+                        <div class="friend-avatar">👩‍🎓</div>
+                        <div class="friend-info">
+                            <div class="friend-name">小丽</div>
+                            <div class="friend-school">清华大学</div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">美食</span>
+                                <span class="friend-tag">旅行</span>
+                            </div>
+                        </div>
+                        <div class="friend-match">
+                            <span class="match-percent">78%</span>
+                            <span class="match-text">匹配度</span>
+                        </div>
+                    </div>
+                    
+                    <div class="qq-friend-card">
+                        <div class="friend-avatar">👨‍🎓</div>
+                        <div class="friend-info">
+                            <div class="friend-name">小华</div>
+                            <div class="friend-school">清华大学</div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">编程</span>
+                                <span class="friend-tag">阅读</span>
+                            </div>
+                        </div>
+                        <div class="friend-match">
+                            <span class="match-percent">75%</span>
+                            <span class="match-text">匹配度</span>
+                        </div>
+                    </div>
+                    
+                    <div class="qq-friend-card">
+                        <div class="friend-avatar">👩‍🎓</div>
+                        <div class="friend-info">
+                            <div class="friend-name">小美</div>
+                            <div class="friend-school">北京大学</div>
+                            <div class="friend-tags">
+                                <span class="friend-tag">舞蹈</span>
+                                <span class="friend-tag">绘画</span>
+                            </div>
+                        </div>
+                        <div class="friend-match">
+                            <span class="match-percent">72%</span>
+                            <span class="match-text">匹配度</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="qq-invite-section">
+                    <div class="invite-title">邀请更多好友</div>
+                    <div class="invite-desc">邀请QQ好友加入，一起找搭子</div>
+                    <button class="invite-btn" onclick="inviteQQFriends()">
+                        <span>📤</span>
+                        <span>一键邀请</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- QQ群页面 -->
+            <div class="page" id="qqGroupsPage">
+                <div class="qq-groups-header">
+                    <button class="back-btn" onclick="showHomePage()">
+                        <span class="back-icon">←</span>
+                    </button>
+                    <h2 class="page-title">QQ群</h2>
+                    <div class="qq-groups-subtitle">找到你的校园伙伴</div>
+                </div>
+                
+                <div class="qq-groups-search">
+                    <input type="text" class="search-input" placeholder="搜索QQ群..." />
+                    <button class="search-btn">🔍</button>
+                </div>
+                
+                <div class="qq-groups-filter">
+                    <button class="qq-filter-btn active">全部</button>
+                    <button class="qq-filter-btn">学习</button>
+                    <button class="qq-filter-btn">运动</button>
+                    <button class="qq-filter-btn">游戏</button>
+                    <button class="qq-filter-btn">生活</button>
+                </div>
+                
+                <div class="qq-groups-list">
+                    <div class="qq-group-card">
+                        <div class="qq-group-avatar">📚</div>
+                        <div class="qq-group-info">
+                            <div class="qq-group-name">清华学习交流群</div>
+                            <div class="qq-group-desc">期末复习、资料共享、学习打卡</div>
+                            <div class="qq-group-meta">
+                                <span class="qq-group-members">👥 256人</span>
+                                <span class="qq-group-status hot">🔥 活跃</span>
+                            </div>
+                        </div>
+                        <button class="qq-join-btn" onclick="joinQQGroup('清华学习交流群')">加入</button>
+                    </div>
+                    
+                    <div class="qq-group-card">
+                        <div class="qq-group-avatar">🏀</div>
+                        <div class="qq-group-info">
+                            <div class="qq-group-name">清华篮球爱好者</div>
+                            <div class="qq-group-desc">每周约球、技术交流、比赛通知</div>
+                            <div class="qq-group-meta">
+                                <span class="qq-group-members">👥 128人</span>
+                                <span class="qq-group-status">在线 32人</span>
+                            </div>
+                        </div>
+                        <button class="qq-join-btn" onclick="joinQQGroup('清华篮球爱好者')">加入</button>
+                    </div>
+                    
+                    <div class="qq-group-card">
+                        <div class="qq-group-avatar">🎮</div>
+                        <div class="qq-group-info">
+                            <div class="qq-group-name">清华游戏开黑群</div>
+                            <div class="qq-group-desc">王者、吃鸡、Steam游戏组队</div>
+                            <div class="qq-group-meta">
+                                <span class="qq-group-members">👥 512人</span>
+                                <span class="qq-group-status hot">🔥 活跃</span>
+                            </div>
+                        </div>
+                        <button class="qq-join-btn" onclick="joinQQGroup('清华游戏开黑群')">加入</button>
+                    </div>
+                    
+                    <div class="qq-group-card">
+                        <div class="qq-group-avatar">🍜</div>
+                        <div class="qq-group-info">
+                            <div class="qq-group-name">清华吃货联盟</div>
+                            <div class="qq-group-desc">食堂探店、美食分享、约饭组队</div>
+                            <div class="qq-group-meta">
+                                <span class="qq-group-members">👥 342人</span>
+                                <span class="qq-group-status">在线 56人</span>
+                            </div>
+                        </div>
+                        <button class="qq-join-btn" onclick="joinQQGroup('清华吃货联盟')">加入</button>
+                    </div>
+                    
+                    <div class="qq-group-card">
+                        <div class="qq-group-avatar">📷</div>
+                        <div class="qq-group-info">
+                            <div class="qq-group-name">清华摄影协会</div>
+                            <div class="qq-group-desc">摄影技巧、作品分享、约拍活动</div>
+                            <div class="qq-group-meta">
+                                <span class="qq-group-members">👥 89人</span>
+                                <span class="qq-group-status">在线 12人</span>
+                            </div>
+                        </div>
+                        <button class="qq-join-btn" onclick="joinQQGroup('清华摄影协会')">加入</button>
+                    </div>
+                </div>
+                
+                <div class="qq-create-group">
+                    <button class="create-group-btn" onclick="createQQGroup()">
+                        <span class="create-icon">➕</span>
+                        <span>创建新群</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 个人中心页面 -->
+            <div class="page" id="profilePage">
+                <div class="profile-header-section">
+                    <div class="profile-cover"></div>
+                    <div class="profile-user">
+                        <div class="profile-avatar">Q</div>
+                        <h3 class="profile-name">QQ用户</h3>
+                        <p class="profile-id">ID: 123456789</p>
+                        <div class="profile-school">
+                            <span class="school-icon">🎓</span>
+                            <span>清华大学 已认证</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">12</span>
+                        <span class="stat-label">发布</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">28</span>
+                        <span class="stat-label">匹配成功</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">98</span>
+                        <span class="stat-label">信用分</span>
+                    </div>
+                </div>
+                
+                <div class="profile-menu">
+                    <div class="menu-item" onclick="showMyPublish()">
+                        <span class="menu-icon">📝</span>
+                        <span class="menu-text">我的发布</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showMyCollections()">
+                        <span class="menu-icon">⭐</span>
+                        <span class="menu-text">我的收藏</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showMyActivities()">
+                        <span class="menu-icon">🎯</span>
+                        <span class="menu-text">参与的活动</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showSchoolVerifyStatus()">
+                        <span class="menu-icon">🎓</span>
+                        <span class="menu-text">校园认证</span>
+                        <span class="menu-status verified">已认证 ✓</span>
+                    </div>
+                </div>
+                
+                <div class="profile-menu">
+                    <div class="menu-item" onclick="showSettings()">
+                        <span class="menu-icon">⚙️</span>
+                        <span class="menu-text">设置</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showHelp()">
+                        <span class="menu-icon">❓</span>
+                        <span class="menu-text">帮助与反馈</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                    <div class="menu-item" onclick="showAbout()">
+                        <span class="menu-icon">ℹ️</span>
+                        <span class="menu-text">关于校园搭子</span>
+                        <span class="menu-arrow">›</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部导航栏 -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showHomePage()">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">首页</span>
+            </button>
+            <button class="nav-item" onclick="showActivitiesPage()">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">活动</span>
+            </button>
+            <button class="nav-item" onclick="showMessagesPage()">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">消息</span>
+                <span class="msg-badge" id="msgBadge">3</span>
+            </button>
+            <button class="nav-item" onclick="showProfilePage()">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">我的</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- 搭子详情弹窗 -->
+    <div class="modal-overlay" id="buddyDetailModal">
+        <div class="modal-content buddy-detail-modal">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeBuddyDetail()">×</button>
+            </div>
+            <div class="buddy-detail-content" id="buddyDetailContent">
+                <!-- 动态内容 -->
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn secondary" onclick="collectBuddy()">⭐ 收藏</button>
+                <button class="modal-btn primary" onclick="contactBuddy()">💬 联系TA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI助手弹窗 -->
+    <div class="modal-overlay" id="aiAssistantModal">
+        <div class="modal-content ai-assistant-modal">
+            <div class="ai-assistant-header">
+                <span class="ai-icon-large">🤖</span>
+                <span class="ai-title">AI智能助手</span>
+                <button class="modal-close" onclick="closeAIAssistant()">×</button>
+            </div>
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message bot">
+                    <span class="ai-avatar">🤖</span>
+                    <div class="ai-bubble">
+                        <p>你好！我是校园搭子的AI助手 🤗</p>
+                        <p>我可以帮你：</p>
+                        <ul>
+                            <li>智能匹配最合适的搭子</li>
+                            <li>优化你的发布内容</li>
+                            <li>提供活动建议和时间规划</li>
+                        </ul>
+                        <p>有什么我可以帮你的吗？</p>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" class="ai-input" id="aiInput" placeholder="输入你的问题..." />
+                <button class="ai-send-btn" onclick="sendAIMessage()">发送</button>
+            </div>
+            <div class="ai-quick-questions">
+                <button class="quick-q-btn" onclick="askAI('如何提高匹配率？')">如何提高匹配率？</button>
+                <button class="quick-q-btn" onclick="askAI('推荐一些学习搭子')">推荐学习搭子</button>
+                <button class="quick-q-btn" onclick="askAI('校园认证有什么好处？')">认证好处</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>发布找搭子 - 校园搭子</title>
+    <link rel="stylesheet" href="publish-styles.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <!-- 页面头部 -->
+        <header class="publish-header">
+            <button class="back-btn" onclick="goBack()">
+                <span class="back-icon">←</span>
+            </button>
+            <div class="publish-header-center">
+                <h1 class="publish-title">发布找搭子</h1>
+                <div class="ai-status-indicator">
+                    <span class="ai-icon">🤖</span>
+                    <span class="ai-status-text">AI助手在线</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="publish-content">
+            <form class="publish-form" id="publishForm">
+                <!-- 搭子类型选择 -->
+                <section class="form-section type-section">
+                    <label class="section-label">选择搭子类型</label>
+                    <div class="type-grid">
+                        <button type="button" class="type-btn" data-type="study">
+                            <span class="type-icon">📚</span>
+                            <span class="type-name">学习</span>
+                        </button>
+                        <button type="button" class="type-btn" data-type="sport">
+                            <span class="type-icon">🏃</span>
+                            <span class="type-name">运动</span>
+                        </button>
+                        <button type="button" class="type-btn" data-type="meal">
+                            <span class="type-icon">🍜</span>
+                            <span class="type-name">吃饭</span>
+                        </button>
+                        <button type="button" class="type-btn" data-type="photo">
+                            <span class="type-icon">📷</span>
+                            <span class="type-name">拍照</span>
+                        </button>
+                        <button type="button" class="type-btn" data-type="entertainment">
+                            <span class="type-icon">🎮</span>
+                            <span class="type-name">娱乐</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 需求描述 -->
+                <section class="form-section description-section">
+                    <div class="section-header">
+                        <label class="section-label">描述你的需求</label>
+                        <span class="char-count">
+                            <span id="currentCount">0</span>/200
+                        </span>
+                    </div>
+                    
+                    <textarea 
+                        class="description-input" 
+                        id="descriptionInput"
+                        placeholder="例如：想找个人一起去图书馆学习，准备期末考试..."
+                        maxlength="200"
+                    ></textarea>
+                    
+                    <div class="ai-optimize-bar">
+                        <button type="button" class="ai-optimize-btn" onclick="optimizeDescription()">
+                            <span class="ai-icon">✨</span>
+                            <span>AI优化描述</span>
+                        </button>
+                        <button type="button" class="ai-template-btn" onclick="showTemplates()">
+                            <span class="ai-icon">🤖</span>
+                            <span>AI快速填写</span>
+                        </button>
+                    </div>
+                    
+                    <div class="ai-suggestion-box" id="aiSuggestion" style="display: none;">
+                        <div class="suggestion-header">
+                            <span class="ai-icon">💡</span>
+                            <span class="suggestion-title">AI建议</span>
+                        </div>
+                        <p class="suggestion-text" id="suggestionText"></p>
+                        <button type="button" class="apply-suggestion-btn" onclick="applySuggestion()">
+                            采纳建议
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 时间选择 -->
+                <section class="form-section time-section">
+                    <label class="section-label">选择时间</label>
+                    
+                    <div class="quick-time-options">
+                        <button type="button" class="quick-time-btn" data-time="today-afternoon">
+                            今天下午
+                        </button>
+                        <button type="button" class="quick-time-btn" data-time="today-evening">
+                            今天晚上
+                        </button>
+                        <button type="button" class="quick-time-btn" data-time="tomorrow-morning">
+                            明天上午
+                        </button>
+                        <button type="button" class="quick-time-btn" data-time="tomorrow-afternoon">
+                            明天下午
+                        </button>
+                        <button type="button" class="quick-time-btn" data-time="custom">
+                            自定义
+                        </button>
+                    </div>
+                    
+                    <div class="custom-time-picker" id="customTimePicker" style="display: none;">
+                        <div class="time-input-group">
+                            <label>开始时间</label>
+                            <input type="datetime-local" class="time-input" id="startTime" />
+                        </div>
+                        <div class="time-input-group">
+                            <label>结束时间</label>
+                            <input type="datetime-local" class="time-input" id="endTime" />
+                        </div>
+                    </div>
+                    
+                    <label class="checkbox-option">
+                        <input type="checkbox" class="time-flexible-checkbox" id="timeFlexible" />
+                        <span>时间可协商</span>
+                    </label>
+                    
+                    <div class="ai-time-suggestion">
+                        <span class="ai-icon">🤖</span>
+                        <span class="suggestion-text" id="timeSuggestionText">AI建议：下午3-5点发布，匹配率提升25%</span>
+                    </div>
+                </section>
+
+                <!-- 地点选择 -->
+                <section class="form-section location-section">
+                    <label class="section-label">选择地点</label>
+                    
+                    <div class="common-locations">
+                        <button type="button" class="location-btn" data-location="library">
+                            📚 图书馆
+                        </button>
+                        <button type="button" class="location-btn" data-location="canteen">
+                            🍜 食堂
+                        </button>
+                        <button type="button" class="location-btn" data-location="gym">
+                            🏃 体育馆
+                        </button>
+                        <button type="button" class="location-btn" data-location="playground">
+                            ⚽ 操场
+                        </button>
+                        <button type="button" class="location-btn" data-location="cafe">
+                            ☕ 咖啡厅
+                        </button>
+                        <button type="button" class="location-btn" data-location="custom">
+                            📍 其他
+                        </button>
+                    </div>
+                    
+                    <input 
+                        type="text" 
+                        class="custom-location-input" 
+                        id="customLocation"
+                        placeholder="输入具体地点..."
+                        style="display: none;"
+                    />
+                </section>
+
+                <!-- AI辅助功能面板 -->
+                <section class="ai-panel">
+                    <div class="ai-panel-header">
+                        <span class="ai-icon">🤖</span>
+                        <span class="ai-panel-title">AI智能助手</span>
+                        <span class="ai-status-badge">实时分析中</span>
+                    </div>
+                    
+                    <div class="ai-features">
+                        <div class="ai-feature-card safety-check">
+                            <div class="feature-icon">🛡️</div>
+                            <div class="feature-content">
+                                <div class="feature-title">安全检查</div>
+                                <div class="feature-status" id="safetyStatus">✓ 内容安全</div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-feature-card match-predict">
+                            <div class="feature-icon">🎯</div>
+                            <div class="feature-content">
+                                <div class="feature-title">匹配预测</div>
+                                <div class="feature-value" id="matchPrediction">预计匹配 8-12 人</div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-feature-card best-time">
+                            <div class="feature-icon">⏰</div>
+                            <div class="feature-content">
+                                <div class="feature-title">最佳发布时间</div>
+                                <div class="feature-value" id="bestTimeDisplay">下午 3:00-5:00</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-tips">
+                        <span class="tip-icon">💡</span>
+                        <span class="tip-text">添加更多标签可提升匹配准确率</span>
+                    </div>
+                </section>
+            </form>
+        </main>
+
+        <!-- 底部操作栏 -->
+        <div class="submit-section">
+            <button type="button" class="preview-btn" onclick="showPreview()">
+                <span class="btn-icon">👁️</span>
+                <span>预览</span>
+            </button>
+            
+            <button type="button" class="submit-btn" id="submitBtn" onclick="submitPublish()">
+                <span class="btn-icon">✨</span>
+                <span class="btn-text">发布找搭子</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 预览模态框 -->
+    <div class="preview-modal" id="previewModal" style="display: none;">
+        <div class="preview-overlay" onclick="closePreview()"></div>
+        <div class="preview-content" id="previewContent">
+            <!-- 预览内容将通过JavaScript动态生成 -->
+        </div>
+    </div>
+
+    <!-- AI模板选择模态框 -->
+    <div class="template-modal" id="templateModal" style="display: none;">
+        <div class="template-overlay" onclick="closeTemplates()"></div>
+        <div class="template-content">
+            <div class="template-header">
+                <h2>选择AI模板</h2>
+                <button class="close-template-btn" onclick="closeTemplates()">×</button>
+            </div>
+            <div class="template-list" id="templateList">
+                <!-- 模板列表将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="publish-script.js"></script>
+</body>
+</html>
